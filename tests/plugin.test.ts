@@ -603,14 +603,13 @@ test("signed-out mutations report the signIn error code without requesting the A
     await assert.rejects(action(), { code: "signIn" });
 });
 
-// Manifest permissions stay limited to the API hosts and never request process access.
-test("manifest loads a portable entry with only required network permissions", async () => {
+test("manifest keeps the portable entry and explicitly permits the Listen Together helper", async () => {
   const manifest = JSON.parse(await readFile(`${pluginDirectory}/plugin.json`, "utf8"));
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   assert.equal(manifest.version, pkg.version);
   assert.match(manifest.minAppVersion, /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
   assert.deepEqual(manifest.permissions.network, ["music.163.com", "interfacepc.music.163.com"]);
-  assert.equal(manifest.permissions.process, undefined);
+  assert.deepEqual(manifest.permissions.process, ["node"]);
   assert.equal(manifest.main, "index.js");
   assert.equal(manifest.imageSizes, undefined);
   assert.equal(manifest.requestHeaders, undefined);

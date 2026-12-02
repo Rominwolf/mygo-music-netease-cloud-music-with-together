@@ -64,7 +64,15 @@ test("bundle is standalone, preserves exports, metadata, locales and permissions
     );
   }
   assert.deepEqual(manifest.permissions.network, ["music.163.com", "interfacepc.music.163.com"]);
-  assert.equal(manifest.permissions.process, undefined);
+  assert.deepEqual(manifest.permissions.process, ["node"]);
+  for (const file of [
+    "together.mjs",
+    "together/index.html",
+    "together/player.css",
+    "together/player.js",
+  ]) {
+    assert.ok((await readFile(resolve(root, "dist/plugin", file))).length, file);
+  }
   // Catch cycles even when a bundler can silently flatten them.
   const visit = (path: string, chain: Set<string>) => {
     assert.ok(!chain.has(path), `Circular source import: ${[...chain, path].join(" -> ")}`);

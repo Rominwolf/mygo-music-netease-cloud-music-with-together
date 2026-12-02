@@ -5,6 +5,7 @@ import { eapi, web } from "./api.js";
 import { LEVELS, SITE, UA } from "./constants.js";
 import type { ServiceUser } from "./service-types.js";
 import { cookieHeader, load, resetSession, save, session } from "./session.js";
+import { closeTogetherPlayer } from "./together-launcher.js";
 import type { Cookies } from "./types.js";
 import { fail, picture, tr } from "./utils.js";
 
@@ -16,13 +17,13 @@ export async function account() {
     result = await web<{ profile?: ServiceUser }>("/api/nuser/account/get");
   } catch (error) {
     if (!(error instanceof Error) || !("code" in error) || error.code !== "signIn") throw error;
-    if (generation === session.epoch) resetSession();
+    if (generation === session.epoch) clearAccount();
     return null;
   }
   if (generation !== session.epoch) return null;
   const p = result.profile;
   if (!p?.userId) {
-    resetSession();
+    clearAccount();
     return null;
   }
   const me = {
@@ -45,7 +46,7 @@ export function signIn() {
 }
 
 export async function login() {
-  resetSession();
+  clearAccount();
   const generation = session.epoch;
   const active = () => {
     if (generation !== session.epoch) throw new Error(tr("Sign-in cancelled"));
@@ -103,13 +104,18 @@ export async function login() {
 
 export async function signOut() {
   const cookie = cookieHeader();
-  resetSession();
+  clearAccount();
   // A late logout/QR response must never restore cookies after signing out.
   try {
     await web("/api/logout", {}, "POST", { cookie, generation: -1 });
   } catch {
     /* Local sign-out still succeeds while offline. */
   }
+}
+
+function clearAccount() {
+  closeTogetherPlayer();
+  resetSession();
 }
 
 export function setSetting({ key, value }: { key: string; value: string }) {

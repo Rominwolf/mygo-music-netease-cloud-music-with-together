@@ -19,6 +19,7 @@ import { shows } from "./podcasts.js";
 import { recent } from "./recent.js";
 import type { ServiceComment, ServicePlaylist, ServiceShow, ServiceUser } from "./service-types.js";
 import { accountNow, load, requireAccount, session } from "./session.js";
+import { togetherPage } from "./together-launcher.js";
 import type { Artist, Browse, Section } from "./types.js";
 import {
   date,
@@ -37,6 +38,8 @@ export async function browse({ page }: { page: string }): Promise<Browse> {
   const name = url.pathname.slice(1);
   const q = url.searchParams;
   const offset = offsetOf(Number(q.get("offset") || 0));
+  if (name === "listen-together" || name === "listen-together/open")
+    return togetherPage(name === "listen-together/open");
   if (name === "daily") {
     const tracks = await daily();
     return {

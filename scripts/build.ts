@@ -12,6 +12,7 @@ export async function buildPlugin() {
   const directory = resolve(root, "dist/plugin");
   await rm(directory, { recursive: true, force: true });
   await mkdir(resolve(directory, "locales"), { recursive: true });
+  await mkdir(resolve(directory, "together"), { recursive: true });
   const result = await build({
     absWorkingDir: root,
     entryPoints: ["src/index.ts"],
@@ -39,8 +40,21 @@ export async function buildPlugin() {
   if (JSON.stringify([...outputs[0].exports].sort()) !== JSON.stringify(expected)) {
     throw new Error("Plugin exports differ from the public API contract");
   }
+  await build({
+    absWorkingDir: root,
+    entryPoints: ["scripts/together/server.ts"],
+    outfile: resolve(directory, "together.mjs"),
+    bundle: true,
+    format: "esm",
+    platform: "node",
+    target: "node22",
+  });
   for (const file of pluginFiles) {
-    if (file !== manifest.main) await copyFile(resolve(root, file), resolve(directory, file));
+    if (file === manifest.main || file === "together.mjs") continue;
+    const source = file.startsWith("together/")
+      ? resolve(root, "scripts", file)
+      : resolve(root, file);
+    await copyFile(source, resolve(directory, file));
   }
   await writeFile(
     resolve(root, "dist/metafile.json"),

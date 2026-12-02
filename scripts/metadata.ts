@@ -13,6 +13,10 @@ export const pluginFiles = [
   "index.js",
   "locales/zh-CN.json",
   "plugin.json",
+  "together.mjs",
+  "together/index.html",
+  "together/player.css",
+  "together/player.js",
 ] as const;
 
 export interface Manifest {

@@ -1,4 +1,11 @@
 {
+  "Listen Together": "一起听",
+  "Open Listen Together player": "打开一起听播放器",
+  "The player opens in your browser.": "播放器将在浏览器中打开。",
+  "Host a NetEase Listen Together room in your browser.": "在浏览器中主持网易云音乐一起听房间。",
+  "Install Node.js 22 on PATH and allow the plugin to run node.": "请安装 Node.js 22、将其加入 PATH，并允许插件运行 node。",
+  "The Listen Together player could not start. Check your Node.js installation.": "无法启动一起听播放器，请检查 Node.js 安装。",
+  "This MyGo Music installation cannot open the Listen Together player.": "当前 MyGo Music 无法打开一起听播放器。",
   "Request failed": "请求失败",
   "Invalid NetEase ID": "无效的网易云 ID",
   "Invalid page offset": "无效的分页位置",

@@ -109,7 +109,18 @@ export interface StorageSchema {
   stationFallbacks: Record<string, string>;
   discoveryCovers: Record<string, string>;
 }
+export interface HostProcess {
+  write(text: string): void | Promise<void>;
+  closeStdin(): void | Promise<void>;
+  readLine(): string | null | Promise<string | null>;
+  wait(): Promise<unknown>;
+  kill(): void;
+}
+
 export interface Host {
+  dir?: string;
+  openURL?(url: string): void;
+  spawn?(command: string, args: string[]): HostProcess | Promise<HostProcess>;
   storage: {
     get(key: string): unknown;
     set(key: string, value: unknown): void;

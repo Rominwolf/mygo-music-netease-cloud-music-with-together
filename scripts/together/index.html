@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网易云音乐 · 一起听</title>
+    <link rel="stylesheet" href="/player.css" />
+    <script type="module" src="/player.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>一起听</h1>
+        <p id="account">正在连接 MyGo Music…</p>
+      </header>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="columns">
+        <section aria-labelledby="room-heading">
+          <h2 id="room-heading">房间</h2>
+          <p id="room-id"></p>
+          <div class="actions">
+            <button id="create" type="button" disabled>创建房间</button>
+            <button id="refresh" type="button">刷新房间与歌单</button>
+            <button id="end" type="button" hidden>结束房间</button>
+          </div>
+          <form id="join">
+            <label>房间 ID<input name="roomId" required maxlength="128" /></label>
+            <label
+              >邀请者 ID<input name="inviterId" required inputmode="numeric" pattern="[0-9]+"
+            /></label>
+            <button type="submit" disabled>加入房间</button>
+          </form>
+          <div id="room-info" hidden>
+            <label>邀请链接<input id="invite" type="url" readonly /></label>
+            <button id="copy" type="button">复制邀请链接</button>
+            <h3>在线成员</h3>
+            <ul id="members"></ul>
+          </div>
+        </section>
+        <section aria-labelledby="player-heading">
+          <h2 id="player-heading">播放</h2>
+          <p id="now-playing">从歌单中选择歌曲</p>
+          <audio id="audio" controls preload="metadata" aria-label="一起听播放器"></audio>
+          <button id="sync" type="button" disabled>同步当前进度</button>
+          <form id="publish" hidden>
+            <label
+              >网易云歌单 ID<input name="playlistId" required inputmode="numeric" pattern="[0-9]+"
+            /></label>
+            <button type="submit">共享歌单</button>
+          </form>
+          <h3 id="queue-title">房间歌单</h3>
+          <ol id="queue"></ol>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
