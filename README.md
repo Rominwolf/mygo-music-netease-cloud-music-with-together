@@ -1,4 +1,4 @@
-# NetEase Cloud Music for MyGo Music
+# NetEase Cloud Music for MyGo Music with Music Together
 
 A NetEase Cloud Music plugin for [MyGo Music](https://github.com/egoist/mygo-music). No API server or extra programs are needed.
 
@@ -7,7 +7,7 @@ A NetEase Cloud Music plugin for [MyGo Music](https://github.com/egoist/mygo-mus
 [Install in MyGo Music](mygo-music://install-plugin?repo=AkinoKaede/mygo-music-netease-cloud-music), or add this repository in **Settings > Plugins > +**:
 
 ```text
-https://github.com/AkinoKaede/mygo-music-netease-cloud-music
+https://github.com/Rominwolf/mygo-music-netease-cloud-music-with-together.git
 ```
 
 Use the plugin ZIP attached to a release for manual installation, not GitHub's source ZIP. The minimum supported MyGo Music version is listed in [`plugin.json`](plugin.json) as `minAppVersion`.
